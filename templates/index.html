@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОрфоГид</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header>
+        📝 <span>ОрфоГид</span>
+        <span id="status-badge" class="badge">{% if kobold_ready %}🟢 Модель активна{% else %}🔴 Модель остановлена{% endif %}</span>
+    </header>
+
+    <div class="section">
+        <label>🧠 Модель</label>
+        <div class="row">
+            <select id="model-select">
+                <option value="">-- Выберите модель --</option>
+                {% for model in models %}
+                <option value="{{ model }}" {% if model == current_model %}selected{% endif %}>{{ model }}</option>
+                {% endfor %}
+            </select>
+            <select id="gpu-mode">
+                <option value="gpu">🚀 Только GPU</option>
+                <option value="mixed" selected>⚖️ Смешанный</option>
+                <option value="cpu">🖥️ Только CPU</option>
+            </select>
+            <input type="hidden" id="gpulayers-input" value="12">
+            <input type="hidden" id="cpu-only-checkbox" value="false">
+            <label>Контекст</label>
+            <input type="number" id="contextsize-input" value="4096" min="512" max="32768" step="512">
+            <button id="start-model-btn" class="btn">Запустить</button>
+            <button id="stop-model-btn" class="btn btn-danger">Стоп</button>
+        </div>
+        <div id="model-status">Статус: проверка...</div>
+    </div>
+
+    <div class="section">
+        <label>Загрузить файл (.txt или .docx)</label>
+        <input type="file" id="file-input" accept=".txt,.docx">
+    </div>
+
+    <div class="section">
+        <label>Или вставить текст</label>
+        <textarea id="text-input" rows="8" placeholder="Вставьте текст для проверки..."></textarea>
+    </div>
+
+    <div class="section">
+        <button id="check-btn" class="btn">Проверить</button>
+        <span id="check-status"></span>
+    </div>
+
+    <div class="section" id="result-section" style="display:none;">
+        <h3>Найденные ошибки</h3>
+        <div id="errors-list"></div>
+
+        <div id="fixed-preview" style="display:none; margin-top:12px;">
+            <h3>Исправленный текст</h3>
+            <textarea id="fixed-text" rows="8" readonly></textarea>
+            <div class="row" style="margin-top:10px;">
+                <button id="download-txt-btn" class="btn">Скачать .txt</button>
+                <button id="download-docx-btn" class="btn">Скачать .docx</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

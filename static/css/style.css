@@ -1,0 +1,198 @@
+:root {
+    --bg: #1e1e2e;
+    --surface: #2a2a3c;
+    --text: #e0e0e0;
+    --input-bg: #3a3a4c;
+    --border: #444;
+    --accent: #ff9500;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+header {
+    padding: 12px 16px;
+    background: #202030;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+header span {
+    color: var(--accent);
+}
+
+.badge {
+    margin-left: auto;
+    font-size: 0.75em;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #555;
+}
+
+.section {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section h3 {
+    margin-bottom: 8px;
+}
+
+.section label {
+    font-size: 0.85em;
+    color: #aaa;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 4px;
+}
+
+select,
+button,
+.btn,
+input[type="file"] {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.btn {
+    background: var(--accent);
+    color: #000;
+    font-weight: bold;
+    border: none;
+}
+
+.btn:hover {
+    background: #ffb340;
+}
+
+.btn-danger {
+    background: #c0392b;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #e74c3c;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+textarea,
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9em;
+    outline: none;
+    resize: vertical;
+}
+
+input[type="number"] {
+    width: 80px;
+}
+
+#model-status {
+    font-size: 0.8em;
+    color: #aaa;
+    margin-top: 6px;
+}
+
+#check-status {
+    margin-left: 12px;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+.error-item {
+    padding: 8px 12px;
+    margin: 6px 0;
+    background: var(--input-bg);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.wrong {
+    color: #ff6b6b;
+    text-decoration: line-through;
+}
+
+.right {
+    color: #34c759;
+    font-weight: bold;
+}
+
+.apply-btn,
+.reject-btn {
+    padding: 3px 10px;
+    font-size: 0.8em;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+}
+
+.apply-btn {
+    background: #34c759;
+    color: #fff;
+    margin-left: auto;
+}
+
+.reject-btn {
+    background: #555;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .container {
+        border-radius: 0;
+    }
+    .row {
+        gap: 4px;
+    }
+}

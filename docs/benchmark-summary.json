@@ -1,0 +1,10 @@
+{
+  "cases": 30,
+  "exact_matches": 20,
+  "exact_accuracy_percent": 66.7,
+  "positive_cases": 20,
+  "positive_exact_matches": 12,
+  "clean_cases": 10,
+  "clean_unchanged": 8,
+  "total_seconds": 118.5
+}
