@@ -187,7 +187,14 @@ input[type="number"] {
     background: #555;
     color: #fff;
 }
-
+.btn-secondary {
+    background: #555;
+    color: #fff;
+    border: none;
+}
+.btn-secondary:hover {
+    background: #666;
+}
 @media (max-width: 600px) {
     .container {
         border-radius: 0;

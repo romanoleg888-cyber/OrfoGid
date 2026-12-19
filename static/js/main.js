@@ -218,4 +218,25 @@ async function downloadFile(fmt) {
 document.addEventListener('DOMContentLoaded', () => {
     updateStatus();
     setInterval(updateStatus, 5000);
+
+    const nextTextBtn = document.getElementById('next-text-btn');
+    if (nextTextBtn) {
+        nextTextBtn.addEventListener('click', async () => {
+            textInput.value = '';
+            fileInput.value = '';
+            fixedTextArea.value = '';
+
+            currentText = '';
+            currentErrors = [];
+            errorsList.innerHTML = '';
+            resultSection.style.display = 'none';
+            fixedPreview.style.display = 'none';
+            checkStatus.textContent = '';
+            checkBtn.disabled = false;
+
+            try {
+                await fetch('/api/reset', { method: 'POST' });
+            } catch (e) {}
+        });
+    }
 });
